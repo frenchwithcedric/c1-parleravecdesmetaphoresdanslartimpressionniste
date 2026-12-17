@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Atelier Synesthésie — Ravel & Impressionnisme (B2-C1)</title>
+    <!-- Chargement de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Polices élégantes : Cormorant Garamond et Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 40%, #fdf8f0 100%);
+            color: #1e293b;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, .font-serif-art {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .canvas-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(203, 213, 225, 0.7);
+            box-shadow: 0 10px 30px -5px rgba(30, 58, 138, 0.07), 0 4px 12px -2px rgba(180, 83, 9, 0.04);
+            transition: all 0.25s ease;
+        }
+
+        .painting-frame {
+            border: 3px solid #e5d3b3;
+            box-shadow: inset 0 0 8px rgba(0,0,0,0.15), 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        @keyframes popScore {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); color: #0f766e; }
+            100% { transform: scale(1); }
+        }
+        .score-pop {
+            animation: popScore 0.45s ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-indigo-100 selection:text-indigo-900 pb-16">
+
+    <!-- En-tête fixe avec score et progression -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-indigo-100 shadow-sm">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-indigo-700 via-teal-600 to-amber-500 flex items-center justify-center text-white font-serif-art text-xl font-bold shadow-md">
+                    ♪
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold text-slate-900 leading-none">L'Atelier Synesthésie</h1>
+                    <p class="text-xs text-slate-500 font-medium">Leçon 2 • Ravel & Impressionnisme • 10 défis</p>
+                </div>
+            </div>
+
+            <!-- Score & Progression -->
+            <div class="flex items-center gap-4 bg-indigo-50/80 border border-indigo-200/70 px-4 py-1.5 rounded-full">
+                <div class="text-right">
+                    <span class="block text-[10px] uppercase tracking-wider text-indigo-800 font-bold">Score</span>
+                    <span id="score-display" class="text-lg font-extrabold text-indigo-950">0 / 100 pts</span>
+                </div>
+                <div class="h-7 w-[1px] bg-indigo-200"></div>
+                <div>
+                    <span class="block text-[10px] uppercase tracking-wider text-indigo-800 font-bold">Niveau</span>
+                    <span id="rank-display" class="text-xs sm:text-sm font-semibold text-teal-800">Auditeur Curieux 🎧</span>
+                </div>
+            </div>
+        </div>
+        <!-- Barre de progression -->
+        <div class="w-full bg-slate-200 h-1.5">
+            <div id="progress-bar" class="bg-gradient-to-r from-indigo-600 via-teal-500 to-amber-500 h-1.5 transition-all duration-500" style="width: 0%"></div>
+        </div>
+    </header>
+
+    <!-- Contenu principal -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 pt-8 space-y-8">
+
+        <!-- Carte d'introduction -->
+        <section class="canvas-card rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center gap-6">
+            <div class="space-y-3 flex-1">
+                <span class="inline-block px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-semibold tracking-wide">
+                    Point Langue 2 • Stylistique & Lexique (B2-C1)
+                </span>
+                <h2 class="text-3xl font-bold text-slate-900">Quand la musique peint des couleurs</h2>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                    Remplace l'expression simple <strong>en gras</strong> par la métaphore synesthésique exacte pour parler de l'univers de <strong>Maurice Ravel</strong> et des peintres impressionnistes. Chaque bonne réponse rapporte <strong>10 points</strong>. À toi de jouer !
+                </p>
+            </div>
+            <figure class="shrink-0 space-y-1">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Claude_Monet_-_Water_Lilies_1906.jpg/400px-Claude_Monet_-_Water_Lilies_1906.jpg"
+                     alt="Nymphéas de Claude Monet"
+                     onerror="this.src='https://placehold.co/320x220/312e81/fef3c7?text=Monet+%E2%80%A2+Ravel'"
+                     class="w-40 h-28 object-cover rounded-lg painting-frame">
+                <figcaption class="text-[11px] text-slate-500 text-center italic">Monet, Nymphéas (1906)</figcaption>
+            </figure>
+        </section>
+
+        <!-- Liste des 10 exercices -->
+        <section id="exercises-container" class="space-y-5">
+            <!-- Généré dynamiquement par JS -->
+        </section>
+
+        <!-- Bannière de fin -->
+        <section id="final-banner" class="hidden canvas-card rounded-2xl p-8 text-center space-y-4 bg-gradient-to-r from-indigo-50 via-white to-amber-50 border-2 border-indigo-200">
+            <div class="text-4xl">🎻🎨✨</div>
+            <h3 class="text-3xl font-bold text-slate-900">Bravo, virtuose de la nuance !</h3>
+            <p id="final-message" class="text-slate-700 max-w-xl mx-auto text-sm sm:text-base"></p>
+            <button onclick="resetQuiz()" class="mt-3 px-6 py-3 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white font-semibold transition shadow-md cursor-pointer">
+                Recommencer les 10 exercices
+            </button>
+        </section>
+
+    </main>
+
+    <script>
+        // --- DONNÉES : 4 exercices initiaux + 6 nouvelles expressions musicales ---
+        const quizData = [
+            // 1 à 4 : Exercices repris de la fiche Leçon 2
+            {
+                id: 1,
+                tag: "Exercice 1 (Initial)",
+                sentence: "Dans le passage lent, les violons produisent <strong>un son très doux et agréable</strong>.",
+                options: ["un timbre velouté", "un empâtement lourd", "une dissonance stridente"],
+                correct: "un timbre velouté",
+                explanation: "Un « timbre velouté » évoque la douceur tactile du velours appliquée au son des cordes."
+            },
+            {
+                id: 2,
+                tag: "Exercice 2 (Initial)",
+                sentence: "Monet peint la surface de l'étang pour <strong>montrer la lumière qui bouge sur l'eau</strong>.",
+                options: ["figurer l'opacité de", "faire miroiter", "assourdir"],
+                correct: "faire miroiter",
+                explanation: "« Faire miroiter » traduit parfaitement les reflets changeants et scintillants de la lumière."
+            },
+            {
+                id: 3,
+                tag: "Exercice 3 (Initial)",
+                sentence: "L'accord final s'efface dans <strong>une disparition progressive et fragile</strong>.",
+                options: ["l'évanescence", "la cadence brutale", "la saturation"],
+                correct: "l'évanescence",
+                explanation: "« L'évanescence » désigne ce qui s'évanouit doucement, comme un nuage ou une note tenue."
+            },
+            {
+                id: 4,
+                tag: "Exercice 4 (Initial)",
+                sentence: "Le passage entre l'alto et le violoncelle crée <strong>une couleur sonore aux reflets changeants</strong>.",
+                options: ["une sonorité moirée", "un bruit sourd", "une ligne sèche"],
+                correct: "une sonorité moirée",
+                explanation: "Une « sonorité moirée » (ou nacrée) rappelle les reflets irisés de la soie."
+            },
+            // 5 à 10 : 6 nouvelles expressions liées à la musique et à Ravel
+            {
+                id: 5,
+                tag: "Exercice 5 (Nouveau)",
+                sentence: "Le jeu des <em>pizzicati</em> du groupe RAVEL évoque <strong>une lumière qui brille par petits éclats rapides</strong>.",
+                options: ["un scintillement rythmique", "une brume immobile", "un trait monochrome"],
+                correct: "un scintillement rythmique",
+                explanation: "Le « scintillement » associe le pétillement visuel des étoiles ou de l'eau aux notes brèves et piquées."
+            },
+            {
+                id: 6,
+                tag: "Exercice 6 (Nouveau)",
+                sentence: "Les arpèges de la harpe créent <strong>un voile sonore très léger et transparent</strong>.",
+                options: ["une nappe diaphane", "un bloc compact", "une couche opaque"],
+                correct: "une nappe diaphane",
+                explanation: "« Diaphane » signifie qui laisse passer la lumière : une belle métaphore pour une texture musicale aérienne."
+            },
+            {
+                id: 7,
+                tag: "Exercice 7 (Nouveau)",
+                sentence: "Au milieu du mouvement, la mélodie laisse place à <strong>un mélange de nuances sonores très riches et lumineuses</strong>.",
+                options: ["un timbre chatoyant", "un ton terne", "un silence pesant"],
+                correct: "un timbre chatoyant",
+                explanation: "« Chatoyant » décrit des couleurs vives qui changent selon l'angle — idéal pour l'orchestration de Ravel."
+            },
+            {
+                id: 8,
+                tag: "Exercice 8 (Nouveau)",
+                sentence: "Dans les harmonies de Ravel, les demi-tons créent <strong>des variations de couleur très fines et progressives</strong>.",
+                options: ["un chromatisme subtil", "un contraste brutal", "une symétrie rigide"],
+                correct: "un chromatisme subtil",
+                explanation: "Le « chromatisme » appartient à la fois à la peinture (les couleurs) et à la musique (les demi-tons)."
+            },
+            {
+                id: 9,
+                tag: "Exercice 9 (Nouveau)",
+                sentence: "Les notes graves du violoncelle forment <strong>un fond sombre et mystérieux</strong> sous le chant du violon.",
+                options: ["un clair-obscur sonore", "un éclat aveuglant", "une mélodie criarde"],
+                correct: "un clair-obscur sonore",
+                explanation: "Emprunté à la peinture, le « clair-obscur » illustre le contraste entre registres sombres et lumineux."
+            },
+            {
+                id: 10,
+                tag: "Exercice 10 (Nouveau)",
+                sentence: "La résonance finale des cordes s'étire comme <strong>une couleur qui se fond doucement dans le papier</strong>.",
+                options: ["un fondu sonore vaporeux", "une coupure nette", "un accent sec"],
+                correct: "un fondu sonore vaporeux",
+                explanation: "« Vaporeux » et « fondu » traduisent la disparition sans contours précis, chère aux impressionnistes."
+            }
+        ];
+
+        let score = 0;
+        const solvedSet = new Set();
+
+        function renderQuiz() {
+            const container = document.getElementById('exercises-container');
+            container.innerHTML = quizData.map((item, idx) => `
+                <article id="card-${item.id}" class="canvas-card rounded-2xl p-5 sm:p-6 space-y-4">
+                    <div class="flex items-start gap-3">
+                        <span class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-800 font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">
+                            ${idx + 1}
+                        </span>
+                        <div class="w-full space-y-3">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-[11px] uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full ${item.id <= 4 ? 'bg-amber-100 text-amber-800' : 'bg-teal-100 text-teal-800'}">
+                                    ${item.tag}
+                                </span>
+                            </div>
+                            <p class="text-slate-800 text-base sm:text-lg leading-relaxed">
+                                ${item.sentence}
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+                                ${item.options.map(opt => {
+                                    const safeOpt = opt.replace(/'/g, "\\'");
+                                    const btnId = `btn-${item.id}-${opt.replace(/[^a-zA-Z0-9]/g, '_')}`;
+                                    return `
+                                        <button id="${btnId}"
+                                            onclick="checkAnswer(${item.id}, '${safeOpt}', '${btnId}')"
+                                            class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-indigo-50 hover:border-indigo-400 text-slate-800 font-medium text-sm transition shadow-xs cursor-pointer text-left sm:text-center">
+                                            ${opt}
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+                            <div id="feedback-${item.id}" class="hidden text-sm p-3.5 rounded-xl"></div>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function checkAnswer(id, chosen, btnId) {
+            if (solvedSet.has(id)) return;
+
+            const item = quizData.find(q => q.id === id);
+            const card = document.getElementById(`card-${id}`);
+            const feedback = document.getElementById(`feedback-${id}`);
+            const clickedBtn = document.getElementById(btnId);
+
+            feedback.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-200', 'bg-rose-50', 'text-rose-900', 'border-rose-200');
+
+            if (chosen === item.correct) {
+                solvedSet.add(id);
+                score += 10;
+
+                // Mise à jour visuelle de la carte et des boutons
+                card.classList.add('border-emerald-400', 'bg-emerald-50/20');
+                feedback.classList.add('bg-emerald-50', 'text-emerald-900', 'border', 'border-emerald-200');
+                feedback.innerHTML = `✅ <strong>+10 pts !</strong> ${item.explanation}`;
+
+                item.options.forEach(opt => {
+                    const bId = `btn-${item.id}-${opt.replace(/[^a-zA-Z0-9]/g, '_')}`;
+                    const b = document.getElementById(bId);
+                    b.disabled = true;
+                    if (opt === item.correct) {
+                        b.classList.remove('bg-white', 'border-slate-300', 'text-slate-800');
+                        b.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600', 'font-semibold');
+                    } else {
+                        b.classList.add('opacity-40');
+                    }
+                });
+
+                // Mise à jour du score et de la progression
+                const scoreEl = document.getElementById('score-display');
+                scoreEl.textContent = `${score} / 100 pts`;
+                scoreEl.classList.remove('score-pop');
+                void scoreEl.offsetWidth;
+                scoreEl.classList.add('score-pop');
+
+                document.getElementById('progress-bar').style.width = `${(solvedSet.size / quizData.length) * 100}%`;
+
+                const rankEl = document.getElementById('rank-display');
+                if (score === 100) rankEl.textContent = "Maître Synesthète 🌟";
+                else if (score >= 70) rankEl.textContent = "Virtuose des Timbres 🎻";
+                else if (score >= 40) rankEl.textContent = "Coloriste Sensible 🎨";
+
+                if (solvedSet.size === quizData.length) {
+                    const finalBanner = document.getElementById('final-banner');
+                    finalBanner.classList.remove('hidden');
+                    document.getElementById('final-message').textContent =
+                        `Tu as réussi les 10 exercices avec un score de ${score} / 100 points ! Tu peux maintenant décrire les œuvres de Ravel et Monet avec une vraie richesse stylistique.`;
+                    finalBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            } else {
+                clickedBtn.classList.remove('bg-white', 'border-slate-300');
+                clickedBtn.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-800');
+                feedback.classList.add('bg-rose-50', 'text-rose-900', 'border', 'border-rose-200');
+                feedback.innerHTML = `🎨 Pas tout à fait ! Cherche la métaphore qui relie le mieux le son et l'image. Réessaie !`;
+            }
+        }
+
+        function resetQuiz() {
+            score = 0;
+            solvedSet.clear();
+            document.getElementById('score-display').textContent = '0 / 100 pts';
+            document.getElementById('rank-display').textContent = 'Auditeur Curieux 🎧';
+            document.getElementById('progress-bar').style.width = '0%';
+            document.getElementById('final-banner').classList.add('hidden');
+            renderQuiz();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.onload = function() {
+            renderQuiz();
+        };
+    </script>
+</body>
+</html>
